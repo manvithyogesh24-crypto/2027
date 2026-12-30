@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#10102D" />
+  <title>I Wanna Start the First Moment of 2027 With You ❤️ | Manvith &amp; Poojitha</title>
+  <meta name="description" content="A romantic New Year 2027 digital love gift dedicated to Poojitha (Kanda) from Manvith." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='40%25' r='60%25'%3E%3Cstop offset='0%25' stop-color='%23FF69B4'/%3E%3Cstop offset='100%25' stop-color='%239b5de5'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M32 56S8 41 8 22.5C8 14.5 14.5 8 22 8c4.6 0 8.5 2.3 10 5.9C33.5 10.3 37.4 8 42 8c7.5 0 14 6.5 14 14.5C56 41 32 56 32 56z'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Layered Dreamy Background -->
+  <div class="sky-backdrop" aria-hidden="true"></div>
+  <div class="aurora aurora-1" aria-hidden="true"></div>
+  <div class="aurora aurora-2" aria-hidden="true"></div>
+  <div class="aurora aurora-3" aria-hidden="true"></div>
+
+  <!-- Interactive & Ambient Canvases -->
+  <canvas id="skyCanvas" aria-hidden="true"></canvas>
+  <div id="butterflyLayer" aria-hidden="true"></div>
+  <div id="floatingHeartsLayer" aria-hidden="true"></div>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+  <div id="sparkleLayer" aria-hidden="true"></div>
+
+  <!-- Persistent Floating HUD -->
+  <header class="hud-top">
+    <button type="button" class="brand-badge" id="brandBadge" title="Tap for a little secret" aria-label="Manvith and Poojitha — New Year 2027">
+      <span class="brand-heart" aria-hidden="true">❤</span>
+      <span class="brand-text">M &amp; P · 2027</span>
+    </button>
+
+    <div class="hud-actions">
+      <button type="button" class="secret-star-btn" id="secretStarBtn" aria-label="Open secret hidden love message" title="Psst... a hidden wish for Kanda">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z" fill="currentColor" />
+        </svg>
+        <span class="star-pulse" aria-hidden="true"></span>
+      </button>
+
+      <button type="button" class="music-btn" id="musicBtn" aria-label="Play romantic background music" aria-pressed="false" title="Play / Pause romantic music">
+        <span class="music-icon" aria-hidden="true">
+          <svg class="icon-play" viewBox="0 0 24 24" width="16" height="16">
+            <path d="M8 5.5v13l11-6.5-11-6.5z" fill="currentColor"/>
+          </svg>
+          <span class="eq-bars">
+            <i></i><i></i><i></i>
+          </span>
+        </span>
+        <span class="music-label" id="musicLabel">Music</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Floating Progress & Navigation Dots -->
+  <nav class="chapter-nav" aria-label="Surprise chapters">
+    <button type="button" class="nav-dot active" data-goto="1" aria-label="Page 1: Welcome Surprise">
+      <span class="dot-tooltip">Welcome</span>
+    </button>
+    <button type="button" class="nav-dot" data-goto="2" aria-label="Page 2: New Year Countdown">
+      <span class="dot-tooltip">Countdown</span>
+    </button>
+    <button type="button" class="nav-dot" data-goto="3" aria-label="Page 3: The First Moment">
+      <span class="dot-tooltip">First Moment</span>
+    </button>
+    <button type="button" class="nav-dot" data-goto="4" aria-label="Page 4: Our Love Letter">
+      <span class="dot-tooltip">Love Letter</span>
+    </button>
+    <button type="button" class="nav-dot" data-goto="5" aria-label="Page 5: Interactive Love Surprise">
+      <span class="dot-tooltip">Gifts</span>
+    </button>
+    <button type="button" class="nav-dot" data-goto="gallery" aria-label="Our Memories Photo Gallery">
+      <span class="dot-tooltip">Memories</span>
+    </button>
+    <button type="button" class="nav-dot" data-goto="6" aria-label="Page 6: Final Surprise">
+      <span class="dot-tooltip">Final Surprise</span>
+    </button>
+  </nav>
+
+  <!-- Subtle Hint for Secret Star -->
+  <button type="button" class="secret-hint" id="secretHintBtn" aria-label="Find the brightest star for a secret note">
+    ✦ psst... tap the glowing star
+  </button>
+
+  <!-- Main Multi-Page Stage -->
+  <main class="stage" id="stage">
+
+    <!-- ==================== PAGE 1: WELCOME SURPRISE ==================== -->
+    <section class="page active" id="page-1" data-page="1" aria-label="Welcome Surprise">
+      <div class="page-inner welcome-layout">
+        <div class="glass-card hero-card">
+          <div class="eyebrow">
+            <span class="spark-glyph">✦</span>
+            <span>New Year 2027 · For My Poojitha</span>
+            <span class="spark-glyph">✦</span>
+          </div>
+
+          <div class="hero-moon-crest" aria-hidden="true">
+            <svg viewBox="0 0 120 120" width="92" height="92">
+              <defs>
+                <linearGradient id="crestGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFD5E8" />
+                  <stop offset="45%" stop-color="#FF69B4" />
+                  <stop offset="100%" stop-color="#E8B4A0" />
+                </linearGradient>
+                <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="5" result="blur"/>
+                  <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+              <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(232,180,160,0.32)" stroke-width="1" stroke-dasharray="3 6" class="spin-slow" />
+              <circle cx="60" cy="60" r="36" fill="none" stroke="rgba(196,161,255,0.28)" stroke-width="1" />
+              <path d="M60 88S30 69 30 47.5C30 37.8 37.6 30 47 30c5.6 0 10.6 2.8 13 7.3C62.4 32.8 67.4 30 73 30c9.4 0 17 7.8 17 17.5C90 69 60 88 60 88z" fill="url(#crestGrad)" filter="url(#softGlow)" class="beat-soft" />
+              <circle cx="96" cy="30" r="2.5" fill="#FFE6B8" class="twinkle-svg" />
+              <circle cx="24" cy="34" r="2" fill="#C4A1FF" class="twinkle-svg delay-1" />
+              <circle cx="88" cy="88" r="1.8" fill="#FF69B4" class="twinkle-svg delay-2" />
+            </svg>
+          </div>
+
+          <div class="typewriter-stage" aria-live="polite">
+            <h1 class="type-line script-heading" id="typeLine1"></h1>
+            <p class="type-line serif-line" id="typeLine2"></p>
+            <p class="type-line body-line" id="typeLine3"></p>
+          </div>
+
+          <p class="theme-whisper" id="themeWhisper">
+            “I Wanna Start the First Moment of 2027 With You ❤️”
+          </p>
+
+          <div class="cta-wrap">
+            <button type="button" class="glow-btn primary-btn" id="openSurpriseBtn">
+              <span class="btn-shimmer" aria-hidden="true"></span>
+              <span class="btn-text">Open Your Surprise 💌</span>
+            </button>
+            <p class="tiny-note">Best experienced with sound on · Made with love by Manvith</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: NEW YEAR COUNTDOWN ==================== -->
+    <section class="page" id="page-2" data-page="2" aria-label="New Year 2027 Countdown">
+      <div class="page-inner">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span class="spark-glyph">✧</span>
+            <span>Midnight · Indian Standard Time (IST)</span>
+            <span class="spark-glyph">✧</span>
+          </div>
+          <h2 class="section-title">Counting Down to <span class="gradient-text">2027</span> With You</h2>
+          <p class="romantic-quote" id="countdownQuote">
+            Every second brings us closer to a new year together.
+          </p>
+        </div>
+
+        <div class="countdown-grid" role="timer" aria-live="polite" aria-atomic="true">
+          <div class="glass-card count-card">
+            <div class="count-ring" aria-hidden="true"></div>
+            <div class="count-value" id="cdDays">00</div>
+            <div class="count-label">Days</div>
+          </div>
+          <div class="glass-card count-card">
+            <div class="count-ring" aria-hidden="true"></div>
+            <div class="count-value" id="cdHours">00</div>
+            <div class="count-label">Hours</div>
+          </div>
+          <div class="glass-card count-card">
+            <div class="count-ring" aria-hidden="true"></div>
+            <div class="count-value" id="cdMinutes">00</div>
+            <div class="count-label">Minutes</div>
+          </div>
+          <div class="glass-card count-card">
+            <div class="count-ring" aria-hidden="true"></div>
+            <div class="count-value" id="cdSeconds">00</div>
+            <div class="count-label">Seconds</div>
+          </div>
+        </div>
+
+        <div class="midnight-banner hidden" id="midnightBanner">
+          <p class="script-accent">Happy New Year 2027, Kanda! 🎆</p>
+          <p>The first moment of 2027 has arrived... taking you there now ✨</p>
+        </div>
+
+        <div class="countdown-meta">
+          <p class="ist-clock" id="istClock">Loading Indian Standard Time...</p>
+          <div class="countdown-progress" aria-hidden="true">
+            <div class="countdown-progress-fill" id="countdownProgressFill"></div>
+          </div>
+        </div>
+
+        <div class="page-actions">
+          <button type="button" class="glow-btn secondary-btn" id="celebrateNowBtn">
+            <span class="btn-text">Light Up Fireworks 🎆</span>
+          </button>
+          <button type="button" class="glow-btn primary-btn" data-goto="3">
+            <span class="btn-shimmer" aria-hidden="true"></span>
+            <span class="btn-text">Enter The First Moment ✨</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: THE FIRST MOMENT ==================== -->
+    <section class="page" id="page-3" data-page="3" aria-label="The First Moment">
+      <div class="page-inner cinematic-layout">
+        <div class="cinematic-backdrop-ring" aria-hidden="true"></div>
+
+        <div class="center-heart-stage" id="firstMomentHeart" role="img" aria-label="Glowing romantic heart">
+          <div class="heart-wave wave-1" aria-hidden="true"></div>
+          <div class="heart-wave wave-2" aria-hidden="true"></div>
+          <div class="heart-wave wave-3" aria-hidden="true"></div>
+          <div class="heart-orbit" aria-hidden="true">
+            <span class="orbit-spark s1">✦</span>
+            <span class="orbit-spark s2">❤</span>
+            <span class="orbit-spark s3">✧</span>
+          </div>
+          <svg class="center-heart-svg" viewBox="0 0 200 185" aria-hidden="true">
+            <defs>
+              <radialGradient id="heartCore" cx="50%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#FFE0F0" />
+                <stop offset="35%" stop-color="#FF69B4" />
+                <stop offset="75%" stop-color="#C84B9E" />
+                <stop offset="100%" stop-color="#7B3FE4" />
+              </radialGradient>
+              <filter id="heartBloom" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="8" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+            <path class="heart-outline" d="M100 168 C100 168 20 116 20 62 C20 34 42 16 66 16 C82 16 94 25 100 38 C106 25 118 16 134 16 C158 16 180 34 180 62 C180 116 100 168 100 168 Z" fill="none" stroke="rgba(232,180,160,0.65)" stroke-width="2" />
+            <path class="heart-fill" d="M100 160 C100 160 28 112 28 62 C28 38 47 22 68 22 C83 22 94 31 100 43 C106 31 117 22 132 22 C153 22 172 38 172 62 C172 112 100 160 100 160 Z" fill="url(#heartCore)" filter="url(#heartBloom)" />
+            <ellipse cx="64" cy="48" rx="14" ry="8" transform="rotate(-28 64 48)" fill="rgba(255,255,255,0.34)" />
+          </svg>
+        </div>
+
+        <div class="cinema-lines" id="cinemaLines">
+          <p class="cinema-line" data-delay="0">I don't just want to enter 2027...</p>
+          <p class="cinema-line large-line" data-delay="1">
+            I want to enter it with <span class="glow-word-gold">YOU.</span> ❤️
+          </p>
+          <p class="cinema-line" data-delay="2">
+            I wanna start the <span class="glow-word-pink">First Moment</span> of this year with <span class="glow-word-gold">You</span>, Kanda.
+          </p>
+          <p class="cinema-line italic-line" data-delay="3">
+            Because you are my favourite part of every beginning.
+          </p>
+        </div>
+
+        <div class="page-actions cinema-cta" id="cinemaCta">
+          <button type="button" class="glow-btn secondary-btn" data-goto="2">
+            <span class="btn-text">← Countdown</span>
+          </button>
+          <button type="button" class="glow-btn primary-btn" data-goto="4">
+            <span class="btn-shimmer" aria-hidden="true"></span>
+            <span class="btn-text">Open My Love Letter 💌</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: OUR LOVE LETTER ==================== -->
+    <section class="page" id="page-4" data-page="4" aria-label="Our Love Letter">
+      <div class="page-inner letter-layout">
+        <div class="section-header compact">
+          <div class="eyebrow">
+            <span class="spark-glyph">💌</span>
+            <span>Sealed With All My Love</span>
+            <span class="spark-glyph">💌</span>
+          </div>
+          <h2 class="section-title">Our <span class="gradient-text">Love Letter</span></h2>
+          <p class="subtitle-hint" id="envelopeHint">Click the glowing envelope to open it, Kanda</p>
+        </div>
+
+        <div class="envelope-stage" id="envelopeStage">
+          <!-- Interactive Envelope -->
+          <div class="envelope-wrapper" id="envelopeWrapper">
+            <button type="button" class="envelope" id="envelopeBtn" aria-expanded="false" aria-label="Open love letter from Manvith to Poojitha">
+              <div class="env-back"></div>
+              <div class="env-paper-peek">
+                <span>My Dearest Poojitha...</span>
+              </div>
+              <div class="env-front">
+                <div class="env-fold-left"></div>
+                <div class="env-fold-right"></div>
+                <div class="env-fold-bottom"></div>
+              </div>
+              <div class="env-flap"></div>
+              <div class="wax-seal" aria-hidden="true">
+                <span class="seal-heart">❤</span>
+              </div>
+              <div class="env-to-label">For My Kanda</div>
+            </button>
+          </div>
+
+          <!-- Revealed Full Letter -->
+          <article class="glass-card letter-card" id="letterCard" aria-hidden="true">
+            <div class="letter-corner tl" aria-hidden="true">❧</div>
+            <div class="letter-corner tr" aria-hidden="true">❧</div>
+            <div class="letter-corner bl" aria-hidden="true">❧</div>
+            <div class="letter-corner br" aria-hidden="true">❧</div>
+
+            <div class="letter-top-meta">
+              <span class="letter-stamp">✦ 01 · 01 · 2027 ✦</span>
+              <button type="button" class="fold-btn" id="foldLetterBtn" aria-label="Close envelope">Fold Letter</button>
+            </div>
+
+            <div class="letter-body">
+              <p class="letter-salutation">My Dearest Poojitha, ❤️</p>
+
+              <p class="letter-highlight">Happy New Year 2027, Kanda!</p>
+
+              <p>As we step into another beautiful year, I just want you to know how special you are to me.</p>
+
+              <p>I don't need a perfect year. I just want a year filled with your smiles, your laughter, our conversations, and beautiful memories together.</p>
+
+              <p>I wanna start the first moment of this year with you and make every moment after that special.</p>
+
+              <p>Whatever this new year brings, I hope we grow together, laugh together, and create countless beautiful memories.</p>
+
+              <p>Thank you for being my happiness.</p>
+
+              <p>Here's to us, our love, and another beautiful year together.</p>
+
+              <p class="letter-love">I love you so much, Kanda. ❤️</p>
+
+              <div class="letter-footer-row">
+                <button type="button" class="letter-polaroid" data-lightbox-src="images/couple.jpg" data-lightbox-caption="My favourite place to be ❤️" data-lightbox-date="Manvith & Poojitha" aria-label="View our photo full screen">
+                  <span class="polaroid-tape" aria-hidden="true"></span>
+                  <img src="images/couple.jpg" alt="Manvith and Poojitha smiling together" />
+                  <span class="polaroid-cap">Always us ❤️</span>
+                </button>
+
+                <div class="letter-signoff">
+                  <span>Forever yours,</span>
+                  <strong class="signature">Manvith</strong>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="page-actions">
+          <button type="button" class="glow-btn secondary-btn" data-goto="3">
+            <span class="btn-text">← First Moment</span>
+          </button>
+          <button type="button" class="glow-btn primary-btn" data-goto="5">
+            <span class="btn-shimmer" aria-hidden="true"></span>
+            <span class="btn-text">Unwrap Your Gifts 🎁</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: INTERACTIVE LOVE SURPRISE ==================== -->
+    <section class="page" id="page-5" data-page="5" aria-label="Interactive Love Surprise">
+      <div class="page-inner">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span class="spark-glyph">🎁</span>
+            <span>Three Little Pieces of My Heart</span>
+            <span class="spark-glyph">🎁</span>
+          </div>
+          <h2 class="section-title">Open Your <span class="gradient-text">Surprises</span></h2>
+          <p class="subtitle-hint">Tap each gift box to reveal what's waiting inside for you</p>
+          <div class="gift-counter" id="giftCounter">0 of 3 surprises unwrapped</div>
+        </div>
+
+        <div class="gifts-grid">
+          <!-- Gift 1 -->
+          <button type="button" class="gift-card glass-card" data-gift="1" aria-expanded="false">
+            <div class="gift-box-visual" aria-hidden="true">
+              <div class="gift-lid">
+                <div class="gift-bow"></div>
+              </div>
+              <div class="gift-body">
+                <div class="gift-ribbon-v"></div>
+                <div class="gift-ribbon-h"></div>
+                <span class="gift-glow-heart">❤</span>
+              </div>
+            </div>
+            <h3 class="gift-title">🎁 My Love for You</h3>
+            <p class="gift-tap-prompt">Tap to unwrap</p>
+            <div class="gift-message">
+              <p>You are my favourite person, my happiness, and my beautiful little world. ❤️</p>
+            </div>
+          </button>
+
+          <!-- Gift 2 -->
+          <button type="button" class="gift-card glass-card" data-gift="2" aria-expanded="false">
+            <div class="gift-box-visual gift-lavender" aria-hidden="true">
+              <div class="gift-lid">
+                <div class="gift-bow"></div>
+              </div>
+              <div class="gift-body">
+                <div class="gift-ribbon-v"></div>
+                <div class="gift-ribbon-h"></div>
+                <span class="gift-glow-heart">✨</span>
+              </div>
+            </div>
+            <h3 class="gift-title">🎁 My New Year Wish</h3>
+            <p class="gift-tap-prompt">Tap to unwrap</p>
+            <div class="gift-message">
+              <p>My only wish for 2027 is to see you smile more and create beautiful memories with you. ✨</p>
+            </div>
+          </button>
+
+          <!-- Gift 3 -->
+          <button type="button" class="gift-card glass-card" data-gift="3" aria-expanded="false">
+            <div class="gift-box-visual gift-rosegold" aria-hidden="true">
+              <div class="gift-lid">
+                <div class="gift-bow"></div>
+              </div>
+              <div class="gift-body">
+                <div class="gift-ribbon-v"></div>
+                <div class="gift-ribbon-h"></div>
+                <span class="gift-glow-heart">💕</span>
+              </div>
+            </div>
+            <h3 class="gift-title">🎁 Our Future Together</h3>
+            <p class="gift-tap-prompt">Tap to unwrap</p>
+            <div class="gift-message">
+              <p>365 new days, 365 new opportunities to love you, and countless memories waiting for us. 💕</p>
+            </div>
+          </button>
+        </div>
+
+        <div class="all-gifts-note hidden" id="allGiftsNote">
+          <span>Every gift, every wish, every tomorrow belongs to you, Kanda. 💕</span>
+        </div>
+
+        <div class="page-actions">
+          <button type="button" class="glow-btn secondary-btn" data-goto="gallery">
+            <span class="btn-text">Our Memories Gallery 📸</span>
+          </button>
+          <button type="button" class="glow-btn primary-btn" data-goto="6">
+            <span class="btn-shimmer" aria-hidden="true"></span>
+            <span class="btn-text">Final Surprise 🎆</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== OPTIONAL CHAPTER: OUR MEMORIES GALLERY ==================== -->
+    <section class="page" id="page-gallery" data-page="gallery" aria-label="Our Memories Photo Gallery">
+      <div class="page-inner gallery-layout">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span class="spark-glyph">📸</span>
+            <span>Our Little Keepsake Album</span>
+            <span class="spark-glyph">📸</span>
+          </div>
+          <h2 class="section-title">Our <span class="gradient-text">Memories</span></h2>
+          <p class="subtitle-hint">Upload your favourite photos together — saved right in this browser</p>
+        </div>
+
+        <div class="glass-card upload-bar">
+          <label class="glow-btn primary-btn upload-label" for="photoUploadInput">
+            <span class="btn-shimmer" aria-hidden="true"></span>
+            <span class="btn-text">＋ Add Our Photos</span>
+          </label>
+          <input type="file" id="photoUploadInput" accept="image/*" multiple hidden />
+          <input type="text" id="photoCaptionInput" class="caption-input" placeholder="Optional caption for the photo(s)..." maxlength="90" />
+          <span class="gallery-count" id="galleryCount">0 memories</span>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <div class="gallery-empty glass-card" id="galleryEmpty">
+            <div class="empty-polaroid" aria-hidden="true">
+              <div class="polaroid-frame">
+                <span class="polaroid-heart">❤</span>
+              </div>
+            </div>
+            <h3>Waiting for our favourite moments</h3>
+            <p>Tap <strong>“Add Our Photos”</strong> above to turn this space into a glowing keepsake album for Manvith &amp; Poojitha.</p>
+          </div>
+        </div>
+
+        <div class="page-actions">
+          <button type="button" class="glow-btn secondary-btn" data-goto="5">
+            <span class="btn-text">← Back to Gifts</span>
+          </button>
+          <button type="button" class="glow-btn primary-btn" data-goto="6">
+            <span class="btn-shimmer" aria-hidden="true"></span>
+            <span class="btn-text">Final Surprise 🎆</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 6: FINAL SURPRISE ==================== -->
+    <section class="page" id="page-6" data-page="6" aria-label="Final Surprise">
+      <div class="page-inner final-layout">
+        <div class="glass-card final-card">
+          <div class="eyebrow">
+            <span class="spark-glyph">🎆</span>
+            <span>The First Moment &amp; Every Moment After</span>
+            <span class="spark-glyph">🎆</span>
+          </div>
+
+          <div class="final-portrait-stage" id="finalHeartEmblem" role="region" aria-label="Couple portrait and glowing heart with names Manvith and Poojitha">
+            <div class="portrait-aura" aria-hidden="true"></div>
+            <div class="portrait-orbit" aria-hidden="true">
+              <span class="orbit-spark s1">✦</span>
+              <span class="orbit-spark s2">❤</span>
+              <span class="orbit-spark s3">✧</span>
+            </div>
+            <button type="button" class="portrait-frame" data-lightbox-src="images/couple.jpg" data-lightbox-caption="I Wanna Start the First Moment of 2027 With You ❤️" data-lightbox-date="Manvith & Poojitha · New Year 2027" aria-label="Open couple photo full screen">
+              <img src="images/couple.jpg" alt="Manvith holding Poojitha closely" />
+              <span class="portrait-vignette" aria-hidden="true"></span>
+            </button>
+            <div class="portrait-heart-badge">
+              <span class="badge-heart-icon" aria-hidden="true">❤️</span>
+              <span class="badge-names">Manvith <em>&amp;</em> Poojitha</span>
+            </div>
+          </div>
+
+          <h2 class="final-heading">Happy New Year 2027, My Kanda! 🎆</h2>
+
+          <div class="final-lines">
+            <p>My first thought of 2027 is <span class="glow-word-gold">you</span>.</p>
+            <p>My first wish of 2027 is <span class="glow-word-pink">you</span>.</p>
+            <p>My first moment of 2027 is with <span class="glow-word-gold">you</span>.</p>
+          </div>
+
+          <div class="hug-zone">
+            <button type="button" class="glow-btn hug-btn" id="virtualHugBtn">
+              <span class="btn-shimmer" aria-hidden="true"></span>
+              <span class="btn-text">Send Me a Virtual Hug 🤗</span>
+            </button>
+
+            <div class="hug-result hidden" id="hugResult" aria-live="polite">
+              <p class="hug-title">Virtual Hug Received! ❤️</p>
+              <p class="hug-sub">Now imagine me hugging you for real.</p>
+            </div>
+          </div>
+
+          <div class="final-footer-actions">
+            <button type="button" class="glow-btn secondary-btn small-btn" id="replayBtn">
+              <span class="btn-text">↻ Replay Surprise</span>
+            </button>
+            <button type="button" class="glow-btn secondary-btn small-btn" data-goto="gallery">
+              <span class="btn-text">📸 Our Memories</span>
+            </button>
+            <button type="button" class="glow-btn secondary-btn small-btn" id="moreFireworksBtn">
+              <span class="btn-text">🎆 More Fireworks</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== VIRTUAL HUG CINEMATIC OVERLAY ==================== -->
+  <div class="hug-overlay hidden" id="hugOverlay" aria-hidden="true">
+    <div class="hug-backdrop"></div>
+    <div class="hug-heart hug-left">
+      <span>❤</span>
+      <small>M</small>
+    </div>
+    <div class="hug-heart hug-right">
+      <span>❤</span>
+      <small>P</small>
+    </div>
+    <div class="hug-merge-ring"></div>
+    <div class="hug-merged-heart">❤️</div>
+    <div class="hug-overlay-caption">
+      <p class="script-accent">Virtual Hug Received! ❤️</p>
+      <p>Now imagine me hugging you for real.</p>
+    </div>
+  </div>
+
+  <!-- ==================== SECRET HIDDEN LOVE MESSAGE MODAL ==================== -->
+  <div class="modal-backdrop hidden" id="secretModal" role="dialog" aria-modal="true" aria-labelledby="secretModalTitle">
+    <div class="glass-card modal-card secret-modal-card">
+      <button type="button" class="modal-close" id="closeSecretModal" aria-label="Close secret message">×</button>
+      <div class="secret-badge">✦ Secret Message Unlocked ✦</div>
+      <h3 id="secretModalTitle" class="script-heading">My Little Secret, Kanda...</h3>
+      <p class="secret-body">
+        If I could rewind time to the very beginning and choose anyone in the entire universe to laugh with, dream with, and walk into 2027 with — I would still choose you, Poojitha. Every single time.
+      </p>
+      <p class="secret-body soft">
+        No matter how busy life gets, you will always be my safe place, my favourite notification, and my sweetest home. ❤️
+      </p>
+      <p class="secret-sign">— Always yours, Manvith</p>
+      <button type="button" class="glow-btn primary-btn small-btn" id="secretBurstBtn">
+        <span class="btn-text">Send a Sparkle Shower ✨</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== PHOTO LIGHTBOX MODAL ==================== -->
+  <div class="modal-backdrop hidden" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Memory photo viewer">
+    <div class="glass-card lightbox-card">
+      <button type="button" class="modal-close" id="closeLightbox" aria-label="Close photo viewer">×</button>
+      <img id="lightboxImg" src="" alt="Uploaded memory" />
+      <p id="lightboxCaption"></p>
+      <span id="lightboxDate" class="lightbox-date"></span>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
